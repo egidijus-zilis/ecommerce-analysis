@@ -267,4 +267,4 @@ Then open the notebooks in the `notebooks/` folder.
 
 ## Author
 
-Egidijus Žilis - [LinkedIn](https://www.linkedin.com/in/egidijus-%C5%BEilis-a15134225/)
+Egidijus Žilis - [LinkedIn](https://www.linkedin.com/in/egidijus-zilis/)
