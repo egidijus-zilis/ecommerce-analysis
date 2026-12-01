@@ -1,0 +1,389 @@
+-- Power BI measures for ecommerce_dashboard.pbix (80 measures).
+-- Exported from the model and grouped by the page that uses them.
+-- "Shared building blocks" are not on a page themselves. Other measures use them.
+-- The data is a fixed snapshot that ends on 2026-09-30, so the YTD dates are fixed (Jan-Sep 2025 vs Jan-Sep 2026).
+-- In a live report I would take the last date in the data instead of fixed dates.
+
+-- ============================================================
+-- Shared building blocks
+-- ============================================================
+
+'Cancel rate' = DIVIDE([Cancelled orders], [Orders])
+
+'Cancel rate 2025 YTD' = CALCULATE([Cancel rate], DATESBETWEEN('Calendar'[Date], DATE(2025, 1, 1), DATE(2025, 9, 30)))
+
+'Cancelled orders' = CALCULATE([Orders], 'analytics orders_enriched'[order_status] = "cancelled")
+
+'Completed orders' = CALCULATE([Orders], 'analytics orders_enriched'[order_status] = "completed")
+
+'Completed orders 2025 YTD' = CALCULATE([Completed orders], DATESBETWEEN('Calendar'[Date], DATE(2025, 1, 1), DATE(2025, 9, 30)))
+
+'Completed orders 2026 YTD' = CALCULATE([Completed orders], DATESBETWEEN('Calendar'[Date], DATE(2026, 1, 1), DATE(2026, 9, 30)))
+
+Customers =
+CALCULATE(
+    DISTINCTCOUNT('analytics orders_enriched'[main_customer_id]),
+    'analytics orders_enriched'[order_status] = "completed"
+)
+
+'Gross profit' = SUM('analytics orders_enriched'[gross_profit])
+
+'Gross profit 2025 YTD' = CALCULATE([Gross profit], DATESBETWEEN('Calendar'[Date], DATE(2025, 1, 1), DATE(2025, 9, 30)))
+
+'Margin 2025 YTD' = DIVIDE([Gross profit 2025 YTD], [Revenue 2025 YTD])
+
+'Net revenue' = SUM('analytics orders_enriched'[net_revenue])
+
+'Net revenue upper' =
+VAR OpenValue = [Open orders value]
+RETURN
+    IF( OpenValue > 0, [Net revenue] + OpenValue )
+
+'Open orders value' =
+CALCULATE(
+    SUMX(
+        'analytics orders_enriched',
+        'analytics orders_enriched'[order_total]
+            - 'analytics orders_enriched'[shipping_fee]
+            - 'analytics orders_enriched'[returned_value]
+    ),
+    'analytics orders_enriched'[order_status] IN { "shipped", "processing" }
+)
+
+Orders = DISTINCTCOUNT('analytics orders_enriched'[order_id])
+
+'New Customers 2025 YTD' = CALCULATE([Customers], DATESBETWEEN('Calendar'[Date], DATE(2025, 1, 1), DATE(2025, 9, 30)), 'analytics orders_enriched'[is_first_order] = 1)
+
+'Returning Customers 2025 YTD' = CALCULATE([Customers], DATESBETWEEN('Calendar'[Date], DATE(2025, 1, 1), DATE(2025, 9, 30)), 'analytics orders_enriched'[is_first_order] = 0)
+
+'Marketing spend' = SUM('clean marketing_spend'[spend_eur])
+
+'Gross profit Jan-Sep' = CALCULATE([Gross profit], 'Calendar'[Month number] <= 9)
+
+'Marketing Jan-Sep' = CALCULATE([Marketing spend], 'Calendar'[Month number] <= 9)
+
+'After marketing Jan-Sep' = [Gross profit Jan-Sep] - [Marketing Jan-Sep]
+
+'AOV 2025 YTD' = DIVIDE([Revenue 2025 YTD], [Completed orders 2025 YTD])
+
+'AOV 2026 YTD' = DIVIDE([Revenue 2026 YTD], [Completed orders 2026 YTD])
+
+-- ============================================================
+-- Overview
+-- ============================================================
+
+'Cancel rate 2026 YTD' = CALCULATE([Cancel rate], DATESBETWEEN('Calendar'[Date], DATE(2026, 1, 1), DATE(2026, 9, 30)))
+
+'Cancel rate change' = ([Cancel rate 2026 YTD] - [Cancel rate 2025 YTD]) * 100
+
+'Completed orders YoY %' = DIVIDE([Completed orders 2026 YTD] - [Completed orders 2025 YTD], [Completed orders 2025 YTD])
+
+'Gross profit 2026 YTD' = CALCULATE([Gross profit], DATESBETWEEN('Calendar'[Date], DATE(2026, 1, 1), DATE(2026, 9, 30)))
+
+'Gross profit YoY %' = DIVIDE([Gross profit 2026 YTD] - [Gross profit 2025 YTD], [Gross profit 2025 YTD])
+
+'Margin 2026 YTD' = DIVIDE([Gross profit 2026 YTD], [Revenue 2026 YTD])
+
+'Margin change' = ([Margin 2026 YTD] - [Margin 2025 YTD]) * 100
+
+'Net revenue 2025' = CALCULATE([Net revenue], 'Calendar'[Year] = 2025)
+
+'Net revenue 2026' = CALCULATE([Net revenue], 'Calendar'[Year] = 2026)
+
+'Revenue 2025 YTD' =
+CALCULATE(
+    [Net revenue],
+    DATESBETWEEN('Calendar'[Date], DATE(2025, 1, 1), DATE(2025, 9, 30))
+)
+
+'Revenue 2026 YTD' =
+CALCULATE(
+    [Net revenue],
+    DATESBETWEEN('Calendar'[Date], DATE(2026, 1, 1), DATE(2026, 9, 30))
+)
+
+'Revenue YoY %' = DIVIDE([Revenue 2026 YTD] - [Revenue 2025 YTD], [Revenue 2025 YTD])
+
+'New Customers 2026 YTD' = CALCULATE([Customers], DATESBETWEEN('Calendar'[Date], DATE(2026, 1, 1), DATE(2026, 9, 30)), 'analytics orders_enriched'[is_first_order] = 1)
+
+'New customers YOY %' = ([New Customers 2026 YTD] - [New Customers 2025 YTD]) / [New Customers 2025 YTD]
+
+'Returning Customers 2026 YTD' = CALCULATE([Customers], DATESBETWEEN('Calendar'[Date], DATE(2026, 1, 1), DATE(2026, 9, 30)), 'analytics orders_enriched'[is_first_order] = 0)
+
+'Returning Customers YoY %' = ([Returning Customers 2026 YTD] - [Returning Customers 2025 YTD]) / [Returning Customers 2025 YTD]
+
+'Net revenue 2026 upper' = CALCULATE([Net revenue upper], 'Calendar'[Year] = 2026)
+
+'Profit metric value' =
+SWITCH(
+    SELECTEDVALUE('Profit metric'[Metric]),
+    "Gross profit", [Gross profit Jan-Sep],
+    "Marketing", [Marketing Jan-Sep],
+    "After marketing", [After marketing Jan-Sep]
+)
+
+'AOV YoY %' = DIVIDE([AOV 2026 YTD] - [AOV 2025 YTD], [AOV 2025 YTD])
+
+'Orders bridge' =
+FORMAT([Completed orders 2025 YTD], "#,0") & " → "
+& FORMAT([Completed orders 2026 YTD], "#,0") & " completed orders"
+
+'AOV bridge' =
+FORMAT([AOV 2025 YTD], "0.00") & " € → "
+& FORMAT([AOV 2026 YTD], "0.00") & " €"
+
+-- ============================================================
+-- Products
+-- ============================================================
+
+'Active products' =
+CALCULATE(
+    COUNTROWS('analytics product_performance'),
+    'analytics product_performance'[is_active] = "yes"
+)
+
+'Gross profit (items)' = SUM('analytics order_items_enriched'[gross_profit])
+
+'Margin (items)' =
+DIVIDE(
+    [Gross profit (items)],
+    SUM('analytics order_items_enriched'[net_revenue])
+)
+
+'Profit share' =
+VAR group_profit =
+    CALCULATE(
+        SUM('analytics product_performance'[gross_profit]),
+        'analytics product_performance'[is_active] = "yes"
+    )
+VAR all_profit =
+    CALCULATE(
+        SUM('analytics product_performance'[gross_profit]),
+        'analytics product_performance'[is_active] = "yes",
+        ALL('analytics product_performance'[product_recommendation])
+    )
+RETURN DIVIDE(group_profit, all_profit)
+
+'Returned share' =
+DIVIDE(
+    CALCULATE(SUM('analytics order_items_enriched'[gross_revenue]),
+        'analytics order_items_enriched'[is_returned] = 1,
+        'analytics order_items_enriched'[order_status] = "completed"),
+    CALCULATE(SUM('analytics order_items_enriched'[gross_revenue]),
+        'analytics order_items_enriched'[order_status] = "completed")
+)
+
+-- ============================================================
+-- Repeat customers
+-- ============================================================
+
+'Bought again %' =
+DIVIDE(
+    CALCULATE(COUNTROWS('analytics customer_value'), 'analytics customer_value'[orders] > 1),
+    COUNTROWS('analytics customer_value')
+)
+
+'Median days to 2nd order' =
+MEDIANX(
+    FILTER('analytics customer_value', NOT ISBLANK('analytics customer_value'[second_order_date])),
+    DATEDIFF('analytics customer_value'[first_order_date], 'analytics customer_value'[second_order_date], DAY)
+)
+
+'Bought again % note' =
+FORMAT(CALCULATE(COUNTROWS('analytics customer_value'), 'analytics customer_value'[orders] > 1), "#,0")
+    & " of " & FORMAT(COUNTROWS('analytics customer_value'), "#,0") & " customers"
+
+'Back within 90 days by cohort' =
+VAR base =
+    FILTER('analytics customer_value', 'analytics customer_value'[first_order_date] < DATE(2026, 7, 1))
+VAR back90 =
+    FILTER(
+        base,
+        NOT ISBLANK('analytics customer_value'[second_order_date])
+            && DATEDIFF('analytics customer_value'[first_order_date], 'analytics customer_value'[second_order_date], DAY) <= 90
+    )
+RETURN DIVIDE(COUNTROWS(back90), COUNTROWS(base))
+
+'Cohort color' = IF(SELECTEDVALUE('analytics customer_value'[Cohort]) IN {"2024 Q1", "2024 Q2"}, "#7A736E", "#3A8A82")
+
+'Returned within window' =
+VAR d = SELECTEDVALUE('Return window'[Days])
+VAR back = FILTER('analytics customer_value', NOT ISBLANK('analytics customer_value'[second_order_date]))
+RETURN
+DIVIDE(
+    COUNTROWS(FILTER(back, DATEDIFF('analytics customer_value'[first_order_date], 'analytics customer_value'[second_order_date], DAY) <= d)),
+    COUNTROWS(back)
+)
+
+'Median note' = "half come back sooner"
+
+-- ============================================================
+-- Top 10% Customers
+-- ============================================================
+
+'Product category' =
+IF(
+    ISINSCOPE('analytics order_items_enriched'[product_name]),
+    SELECTEDVALUE('analytics order_items_enriched'[category])
+)
+
+'Returned items' =
+VAR r = SUM('analytics order_items_enriched'[is_returned])
+RETURN IF(r > 0, r)
+
+'One customer selected' = IF(HASONEVALUE('analytics customer_value'[main_customer_id]), 1, 0)
+
+'Orders title' =
+IF(
+    HASONEVALUE('analytics customer_value'[main_customer_id]),
+    "Orders of customer " & SELECTEDVALUE('analytics customer_value'[main_customer_id]),
+    "Click a customer on the left to see their orders"
+)
+
+'Median order value top 10%' =
+CALCULATE(
+    MEDIANX(
+        'analytics customer_value',
+        DIVIDE('analytics customer_value'[net_revenue], 'analytics customer_value'[orders])
+    ),
+    'analytics customer_value'[profit_group] = 1
+)
+
+'Median days between orders top 10%' =
+MEDIANX(
+    FILTER(
+        'analytics customer_value',
+        'analytics customer_value'[profit_group] = 1
+            && 'analytics customer_value'[orders] > 1
+    ),
+    DIVIDE(
+        DATEDIFF('analytics customer_value'[first_order_date], 'analytics customer_value'[last_order_date], DAY),
+        'analytics customer_value'[orders] - 1
+    )
+)
+
+'Median days note' = "top 10%, 2+ orders"
+
+'Median AOV note' = "top 10% customers"
+
+'Customers title' =
+"Customers (" &
+FORMAT(
+    CALCULATE(COUNTROWS('analytics customer_value'), 'analytics customer_value'[profit_group] = 1),
+    "#,0"
+) & ")"
+
+'Customer since' = IF([One customer selected] = 1, MIN('analytics customer_value'[first_order_date]))
+
+'Avg days between orders' =
+VAR o = SELECTEDVALUE('analytics customer_value'[orders])
+RETURN
+IF(
+    [One customer selected] = 1 && o > 1,
+    DIVIDE(
+        DATEDIFF(
+            SELECTEDVALUE('analytics customer_value'[first_order_date]),
+            SELECTEDVALUE('analytics customer_value'[last_order_date]),
+            DAY
+        ),
+        o - 1
+    )
+)
+
+'Favorite category' =
+VAR t =
+    ADDCOLUMNS(
+        VALUES('analytics order_items_enriched'[category]),
+        "ord", CALCULATE(DISTINCTCOUNT('analytics order_items_enriched'[order_id])),
+        "rev", CALCULATE(SUM('analytics order_items_enriched'[net_revenue]))
+    )
+RETURN
+IF(
+    [One customer selected] = 1,
+    MAXX(TOPN(1, t, [ord], DESC, [rev], DESC), 'analytics order_items_enriched'[category])
+)
+
+'Customer avg order value' =
+IF(
+    [One customer selected] = 1,
+    DIVIDE(
+        SELECTEDVALUE('analytics customer_value'[net_revenue]),
+        SELECTEDVALUE('analytics customer_value'[orders])
+    )
+)
+
+'Customer cancelled orders' =
+VAR c =
+    CALCULATE(
+        DISTINCTCOUNT('analytics order_items_enriched'[order_id]),
+        'analytics order_items_enriched'[order_status] = "cancelled"
+    )
+RETURN
+IF(
+    [One customer selected] = 1,
+    FORMAT(c + 0, "0") & " of " & DISTINCTCOUNT('analytics order_items_enriched'[order_id])
+)
+
+'Customer returned items' =
+VAR r =
+    CALCULATE(
+        SUM('analytics order_items_enriched'[quantity]),
+        'analytics order_items_enriched'[is_returned] = 1
+    )
+RETURN
+IF(
+    [One customer selected] = 1,
+    FORMAT(r + 0, "0") & " of " & SUM('analytics order_items_enriched'[quantity])
+)
+
+'Customer gross profit' = SUM('analytics customer_value'[gross_profit])
+
+-- ============================================================
+-- Conversion
+-- ============================================================
+
+'Sessions at step' =
+SWITCH(
+    SELECTEDVALUE('Funnel step'[Step]),
+    "View item", SUM('analytics session_funnel'[has_view]),
+    "Add to cart", SUM('analytics session_funnel'[has_cart]),
+    "Begin checkout", SUM('analytics session_funnel'[has_checkout]),
+    "Add payment info", SUM('analytics session_funnel'[has_payment]),
+    "Purchase", SUM('analytics session_funnel'[has_purchase])
+)
+
+'From step before' =
+VAR o = SELECTEDVALUE('Funnel step'[Order])
+VAR prev =
+    CALCULATE([Sessions at step], 'Funnel step'[Order] = o - 1, REMOVEFILTERS('Funnel step'))
+RETURN IF(o > 1, DIVIDE([Sessions at step], prev))
+
+'Checkout to payment' =
+DIVIDE(
+    SUM('analytics session_funnel'[has_payment]),
+    SUM('analytics session_funnel'[has_checkout])
+)
+
+'Sessions that buy' =
+DIVIDE(
+    SUM('analytics session_funnel'[has_purchase]),
+    SUM('analytics session_funnel'[has_view])
+)
+
+'Sessions that buy note' =
+FORMAT(SUM('analytics session_funnel'[has_purchase]), "#,0") & " of "
+    & FORMAT(COUNTROWS('analytics session_funnel'), "#,0") & " sessions"
+
+'Mobile share of sessions' =
+DIVIDE(
+    CALCULATE(COUNTROWS('analytics session_funnel'), 'analytics session_funnel'[device] = "mobile"),
+    COUNTROWS('analytics session_funnel')
+)
+
+'Mobile share note' =
+FORMAT(CALCULATE(COUNTROWS('analytics session_funnel'), 'analytics session_funnel'[device] = "mobile"), "#,0")
+    & " of " & FORMAT(COUNTROWS('analytics session_funnel'), "#,0")
+
+'Mobile estimate' = "~9,500 €"
+
+'Mobile estimate note' = "gross profit per year. Estimate, likely lower"

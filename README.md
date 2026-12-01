@@ -13,18 +13,31 @@ checking data quality, writing SQL, and building a dashboard.
 
 ## Key findings
 
-1. **A small group of customers brings a big part of the profit.** The top 10% of customers by gross profit bring 36.95% of gross profit and 40.37% of net revenue. 193 of them have not ordered for longer than usual. Based on what similar customers did last year, winning them back could add about 3,500 € gross profit per year (estimate). ([Q5](analysis/q05_best_customers.md))
-2. **Discounts lower the margin, and I found no sign that they pay back.** They take about 9 points of margin in sale orders and about 6 in coupon orders (about 25,400 € in total). In July I saw no clear jump in orders or new customers from the sale. Customers who started with a coupon came back less often (25.8% vs 30.9% for full price), and a test shows this is not chance. ([Q3](analysis/q03_discounts.md))
-3. **Electronics brings the most revenue, but has the lowest margin (19.7%).** The top 10% of customers by gross profit spend 39.60% on Electronics. They bring 40.37% of revenue, but only 36.95% of profit. ([Q2](analysis/q02_product_profit.md), [Q5](analysis/q05_best_customers.md))
-4. **About 3 in 10 customers buy again, and half of those who come back do it within about 2.5 months.** 29.46% of all customers bought again, and the median time to the second order is 79 days. Newer cohorts come back about as often as older ones. ([Q4](analysis/q04_repeat_customers.md))
-5. **Many mobile sessions end between checkout and payment.** On mobile 80.77% go from checkout to payment, on desktop 92.35%. Mobile has 68% of all sessions. If this step worked like desktop, my rough estimate is about 9,500 EUR more gross profit per year, more likely less. ([Q6](analysis/q06_funnel.md))
+1. **A small group of customers brings a big part of the profit.** The top 10% of customers by gross profit bring about 37% of gross profit and 40% of net revenue. 193 of them have not ordered for longer than usual. Based on what similar customers did last year, winning them back could add about 3,500 € gross profit per year (estimate). ([Q5](analysis/q05_best_customers.md))
+2. **Discounts lower the margin, and I found no sign that they pay back.** They take about 9 points of margin in sale orders and about 6 in coupon orders (about 25,400 € in total). In July I saw no clear jump in orders or new customers from the sale. Customers who started with a coupon came back less often (about 26% vs 31% for full price), and a test shows this is not chance. ([Q3](analysis/q03_discounts.md))
+3. **Electronics brings the most revenue, but with the lowest margin (about 20%) it is only third by profit.** With such a thin margin, even a small discount takes a big part of the profit, so I would keep discounts on Electronics small. It also explains why top customers bring about 40% of revenue but only about 37% of profit: they spend about 40% of their money on Electronics. ([Q2](analysis/q02_product_profit.md), [Q5](analysis/q05_best_customers.md))
+4. **About 3 in 10 customers buy again, and half of those who come back do it within about 2.5 months.** 29.5% of all customers bought again, and the median time to the second order is 79 days. Newer cohorts come back about as often as older ones. ([Q4](analysis/q04_repeat_customers.md))
+5. **Many mobile sessions end between checkout and payment.** On mobile 81% go from checkout to payment, on desktop 92%. Mobile has 68% of all sessions. If this step worked like desktop, my rough estimate is about 9,500 € more gross profit per year, more likely less. ([Q6](analysis/q06_funnel.md))
+
+---
+
+## What I recommend
+
+| What to do | What it can bring | Cost and risk | How I would check it |
+|---|---|---|---|
+| Find why mobile users leave between checkout and payment, fix it and test the fix on half of mobile sessions. Start with paid social. ([Q6](analysis/q06_funnel.md)) | About 9,500 € gross profit per year (rough estimate, more likely less) | Developer time, not known | Checkout-to-payment rate and gross profit per session, new vs old checkout |
+| Send a win-back email to the 193 top customers who are late, without a discount. ([Q5](analysis/q05_best_customers.md)) | Up to about 3,500 € gross profit per year (estimate) | Almost nothing | After 12 months, compare with last year's late top customers (27% bought again) |
+| Move the July sale to August for one year. ([Q3](analysis/q03_discounts.md)) | The July sale gives away up to about 1,400 € per year in discounts | Some July orders may be lost | July vs June orders and new customers per day, compared with the years with a July sale |
+| Give the welcome coupon to a random half of new sign-ups. ([Q3](analysis/q03_discounts.md)) | Not known yet: the test shows if the coupon brings customers or only costs margin | Margin on coupon orders | After 6 months, repeat orders and gross profit per customer in both halves |
+
+All estimates are rough and before any campaign or development cost. Details and more recommendations are in each answer file.
 
 ---
 
 ## Dashboard
 
 The dashboard has 5 pages, one for each main question. It reads the same SQL views as the answers, so the numbers match.
-File: [powerbi/ecommerce_dashboard.pbix](powerbi/ecommerce_dashboard.pbix). Theme: [powerbi/stone_teal_theme.json](powerbi/stone_teal_theme.json).
+File: [powerbi/ecommerce_dashboard.pbix](powerbi/ecommerce_dashboard.pbix). Theme: [powerbi/stone_teal_theme.json](powerbi/stone_teal_theme.json). All DAX measures: [powerbi/measures.dax](powerbi/measures.dax).
 
 Colors mean the same on every page: gray = context, teal = what the chart is about, red = a problem found in the analysis.
 
@@ -185,6 +198,7 @@ ecommerce-analysis/
 ├── analysis/                         answers to the business questions (one file per question)
 ├── powerbi/
 │   ├── ecommerce_dashboard.pbix      the dashboard (5 pages)
+│   ├── measures.dax                  all DAX measures, grouped by page
 │   ├── stone_teal_theme.json         colors and text styles
 │   └── screenshots/                  one image per dashboard page
 ├── requirements.txt
