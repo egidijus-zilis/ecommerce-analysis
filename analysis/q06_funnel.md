@@ -19,11 +19,11 @@
 - Mobile converts the best.
 
 **Expected for part 4** (written before the estimate):
-- If the mobile checkout step worked like desktop, we would get at least 15,000 EUR more gross profit over the whole period (2024-01 to 2026-09), at least 5,500 EUR per year.
+- If the mobile checkout step worked like desktop, we would get at least 15,000 (€) more gross profit over the whole period (2024-01 to 2026-09), at least 5,500 (€) per year.
 
 ## Answer
 
-**Most shoppers stop right after viewing a product, and the second big drop is between the cart and checkout. Mobile and paid_social convert the worst, and on mobile many sessions end between checkout and payment. My rough estimate: if that mobile step worked like desktop, gross profit could be about 9,500 EUR higher per year.**
+**Most shoppers stop right after viewing a product, and the second big drop is between the cart and checkout. Mobile and paid_social convert the worst, and on mobile many sessions end between checkout and payment. My rough estimate: if that mobile step worked like desktop, gross profit could be about 9,500 (€) higher per year.**
 
 1. Where shoppers stop: only 11.57% of sessions add something to the cart. Of those, only 55.44% start checkout. In the end 4.62% of sessions buy.
 2. By device: mobile converts the worst (3.99%), desktop the best (6.14%). The biggest gap is between checkout and payment: 80.77% on mobile vs 92.35% on desktop.
@@ -35,7 +35,7 @@ Expected:
 - The second biggest drop is from add_to_cart to begin_checkout - **yes**, 44.56% leave there.
 - Email and referral buy the most - **partly**. Email is first, but referral is in the middle (4.66%).
 - Mobile converts the best - **no**, it converts the worst.
-- At least 5,500 EUR more gross profit per year if mobile checkout worked like desktop - **yes**, the estimate is about 9,500 EUR per year.
+- At least 5,500 (€) more gross profit per year if mobile checkout worked like desktop - **yes**, the estimate is about 9,500 (€) per year.
 
 ## 1. Where do shoppers stop before buying?
 
@@ -99,7 +99,7 @@ Expected:
 
 In part 4 I use the last 12 months (2025-10-01 to 2026-09-30), not the whole period. The business grows, so an average over all years would be too low for the next year.
 
-Mobile orders brought **63,155.25 EUR** gross profit in the last 12 months. An order gets its device from its session. Cancelled and open orders have 0 gross profit.
+Mobile orders brought **63,155.25 (€)** gross profit in the last 12 months. An order gets its device from its session. Cancelled and open orders have 0 gross profit.
 
 - Check (all data): orders with a known device (9,672) plus order 1240, which is left out (DQ-13), equal purchase sessions in part 1 (9,673).
 
