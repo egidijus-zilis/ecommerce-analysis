@@ -17,13 +17,13 @@
 
 1. How much depends on them: 36.95% of profit and 40.37% of revenue. Even the most profitable customers have a lower margin (35.15%) than groups 2-9 (38.86-41.77%).
 2. What they have in common: they order more often (3.72 orders each) and spend more per order (107.53 €). 39.60% of their money goes to Electronics. More of them came from referral and email. Country is about the same as for other customers.
-3. Win-back: 193 top customers (30.59%) have not ordered for longer than usual. Last year, top customers in the same situation brought only 11.07 € gross profit each in the next 12 months, and active ones 29.45 €. So a win-back campaign could add about 3,500 € gross profit per year. This is an estimate, and the real number is likely lower. 178 more have not ordered for over a year, so I count them as lost.
+3. Win-back: 193 top customers (30.59%) have not ordered for longer than usual. Last year, top customers in the same situation brought only 11.07 € gross profit each in the next 12 months, and active ones 29.45 €. So a win-back campaign could add about 3,500 € gross profit per year. could add about 3,500 € gross profit per year (estimate, part 3). 178 more have not ordered for over a year, so I count them as lost.
 
 Expected: The top 10% bring about 35% of net revenue - **no**, it is more, 40.37%.
 
 ## 1. How much revenue and gross profit depend on our best customers?
 
-| Group | Customers | Net revenue (EUR) | Share of revenue | Gross profit (EUR) | Share of profit | Margin | Orders per customer | AOV (EUR) |
+| Group | Customers | Net revenue (€) | Share of revenue | Gross profit (€) | Share of profit | Margin | Orders per customer | AOV (€) |
 |---|---|---|---|---|---|---|---|---|
 | 1 (top 10%) | 631 | 252,377 | 40.37% | 88,711 | 36.95% | 35.15% | 3.72 | 107.53 |
 | 2 | 631 | 104,314 | 16.69% | 43,575 | 18.15% | 41.77% | 2.04 | 81.18 |
@@ -58,7 +58,6 @@ What they buy (share of each group's spending by category):
 | Toys & Kids | 4.20% | 7.52% |
 | Pets | 2.52% | 4.13% |
 
-- 39.60% of top customers' money goes to Electronics. Other customers spend 19.56% there.
 - Electronics has the lowest margin of all categories (19.7%, see Q2). I think this is why top customers have a lower margin in part 1.
 
 Where they came from (acquisition channel):
@@ -74,8 +73,7 @@ Where they came from (acquisition channel):
 | affiliate | 4.44% | 7.74% | 6.00% |
 
 - "Channel customers in top 10%" = share of the channel's customers who are in the top 10%. For all customers together it is 10%.
-- Referral (15.09%) and email (14.12%) bring more top customers than other channels.
-- Affiliate (6.00%) and paid_social (7.76%) bring fewer.
+- Referral and email bring more top customers than other channels, affiliate and paid_social fewer.
 
 Country:
 
@@ -110,14 +108,11 @@ Status on 2026-09-30 (last day of data):
 | at risk | 193 | 30.59% | 18 | 51 | 124 |
 | lost | 178 | 28.21% | 63 | 46 | 69 |
 
-- 193 top customers are at risk now.
-- 178 are already lost, and 63 of them made only 1 order.
-
 ### What did such customers do before? (back-test)
 
 I can't see what today's customers will do next. But I can see what similar customers did last year. So I pretended that today is 2025-09-30 and used only orders up to that date. I chose the top 10% and the status with the same rules as above. Then I looked at their real gross profit from 2025-10-01 to 2026-09-30.
 
-| Status on 2025-09-30 | Customers | Bought in the next 12 months | Profit per year before (EUR) | Real profit in the next 12 months (EUR) | Profit per customer in the next 12 months (EUR) |
+| Status on 2025-09-30 | Customers | Bought in the next 12 months | Profit per year before (€) | Real profit in the next 12 months (€) | Profit per customer in the next 12 months (€) |
 |---|---|---|---|---|---|
 | active | 190 | 42.11% | 23,010 | 5,596 | 29.45 |
 | at risk | 135 | 26.67% | 15,696 | 1,495 | 11.07 |
@@ -126,30 +121,28 @@ I can't see what today's customers will do next. But I can see what similar cust
 - "Profit per year before" = all past gross profit / years as a customer (at least 1 year). This is the simple way to guess next year.
 - The simple way would say that at-risk customers bring 15,696 € per year. In reality they brought 1,495 € in the next 12 months. So past spending per year is not a good guess for the future.
 - Even active customers brought less than before (5,596 € vs 23,010 €). I think the reason is that top customers were chosen by high past profit, and many of them don't repeat it.
-- Only 26.67% of at-risk customers bought anything in the next 12 months.
 
 ### What could a win-back add? (estimate)
 
 I assume that today's 193 at-risk customers act like last year's at-risk customers.
 
-| Scenario for the 193 at-risk customers | Gross profit in the next 12 months (EUR) |
+| Scenario for the 193 at-risk customers | Gross profit in the next 12 months (€) |
 |---|---|
 | We do nothing (193 x 11.07 €) | 2,137 |
 | All of them buy like active customers (193 x 29.45 €) | 5,684 |
 | What a win-back could add (estimate) | 3,547 |
 
 - This is an estimate, not a fact.
-- 3,547 € is a rough estimate from one back-test. It assumes that every at-risk customer starts to buy like an active one, so the real result is likely lower. Another back-test date could also give a quite different number.
+- 3,547 € is a rough estimate from one back-test. It assumes that every at-risk customer starts to buy like an active one, so the real result is likely lower.
 - It is before the campaign cost. A campaign is worth it only if it brings more gross profit than it costs.
 - I count only at-risk customers. Lost customers have not ordered for over a year, so I think it is even less likely that they would buy like active ones.
 
 ## Recommendations
 
-1. **Send a win-back email to all 193 at-risk top customers, and compare with last year after 12 months.** An email costs almost nothing, so if it does not work, we lose very little. I would not split them into two halves, because I think groups of about 96 are too small to show a clear difference. I would save the list of the 193 customers on the day of sending. After 12 months I would check how many of them bought and how much gross profit they brought per customer. Then I would compare this with last year's at-risk top customers, who got no email: 26.67% bought and they brought 11.07 € each. This is not proof, because two different years are compared, but it shows if the email is worth sending again. No discount in the email: winning them back can add about 3,500 € gross profit per year at most (rough estimate), and a discount would take part of it. (part 3)
+1. **Send a win-back email without a discount to all 193 at-risk top customers.** An email costs almost nothing, and a discount would take part of the ~3,500 €. I would not split them into two halves: groups of about 96 are too small to show a clear difference. After 12 months I would compare how many bought and their gross profit per customer with last year's at-risk top customers, who got no email (26.67% bought, 11.07 € each). This is not proof, because two different years are compared, but it shows if the email is worth sending again. (part 3)
 
 ## Limitations
 
-- I chose best customers by gross profit. A customer who brings a lot of revenue with a low margin can be outside the top 10%.
 - The win-back estimate is based on one back-test date (2025-09-30) and 135 at-risk customers. A few big buyers can move the average, and another date could give a different number.
 - Today's top customers have a longer history (since 2024-01, 33 months) than the back-test customers (21 months), and the business grew. They may not act exactly like last year's customers.
 - The difference between active and at-risk customers is not the effect of a campaign. Active customers can be different people. Only a test with a group that gets no email can show the real effect.
@@ -157,6 +150,5 @@ I assume that today's 193 at-risk customers act like last year's at-risk custome
 - The next 12 months include September 2026, which is not complete (DQ-21). So the real profit in the back-test can be a bit too low.
 - The risk limit (90-180 days) and the 365 days for lost are my own rules. Other limits would change the groups.
 - Customers with 2 orders have only one gap, so their risk limit is less reliable.
-- Counting every customer as at least 1 year in "profit per year before" is my choice. It is used only to compare with the real profit.
 - The category table uses order lines, so the total is 166 € higher than in part 1 (42 € for top customers). This comes from 24 orders with manual compensations (DQ-20).
 - The acquisition channel is taken from the customer's main account.

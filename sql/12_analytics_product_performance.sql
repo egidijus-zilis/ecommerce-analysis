@@ -1,7 +1,7 @@
 -- View: one row per product.
 -- product_recommendation (active products):
 --   Less than 6 months on sale -> insufficient_data (units per month is not reliable yet).
---   They still count in the medians and the ABC ranking, like before.
+--   They still count in the medians and the ABC ranking.
 --   ABC class C -> review.
 --   Otherwise compared with the medians of active products (units per month, profit per unit):
 --   keep: many units, high profit per unit.

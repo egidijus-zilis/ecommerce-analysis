@@ -24,18 +24,18 @@
 3. New customers: I see no jump in new customers in July. 90% of coupon orders are first orders, but this is because WELCOME10 is used almost only on first orders. It does not show that the coupon brought them.
 4. Customers who come back: customers who start with a sale come back as often as others (30.0% vs 30.9%). Customers who start with a coupon come back less often (25.8%), and a test shows this is not chance.
 
-Expected: Discounts bring new customers, and later they spend more than the discount cost us - **no**. New customers did not jump in July, and coupon customers come back less often. How much they spend later was not checked. AOV is higher during sale periods - **no**, July AOV is between June and August.
+Expected: Discounts bring new customers, and later they spend more than the discount cost us - **no**. New customers did not jump in July, and coupon customers come back less often. AOV is higher during sale periods - **no**, July AOV is between June and August.
 
 ## 1. What do sale periods and coupons cost us?
 
-| Group | Orders | Given as discount (EUR) | Net revenue (EUR) | Gross profit (EUR) | Margin | Margin if no discount |
+| Group | Orders | Given as discount (€) | Net revenue (€) | Gross profit (€) | Margin | Margin if no discount |
 |---|---|---|---|---|---|---|
 | full_price | 6,674 | 0 | 433,402 | 172,696 | 39.8% | 39.8% |
 | coupon | 1,799 | 11,391 | 104,364 | 37,031 | 35.5% | 41.8% |
 | sale | 1,480 | 14,007 | 87,318 | 30,386 | 34.8% | 43.8% |
 
 - Discounts given on kept items: about 25,400 €.
-- "Margin if no discount" adds the discount back. Sale and coupon orders have products with a higher margin than full price orders, so the lower margin comes from the discount, not from the products. The discount takes about 9 points of margin in sale orders (43.8% → 34.8%) and about 6 points in coupon orders (41.8% → 35.5%).
+- "Margin if no discount" adds the discount back. Sale and coupon orders have products with a higher margin than full price orders, so the lower margin comes from the discount, not from the products.
 
 ## 2. Do discounts bring more orders?
 
@@ -57,7 +57,7 @@ Share of sale orders by month (months with the most sale orders):
 
 July sale vs June and August:
 
-| Month | Orders per day | New customers per day | AOV (EUR) | Margin | Sale discounts (EUR) |
+| Month | Orders per day | New customers per day | AOV (€) | Margin | Sale discounts (€) |
 |---|---|---|---|---|---|
 | 2025-06 | 10.13 | 5.97 | 59.27 | 42.3% | 137.90 |
 | **2025-07 (sale)** | **10.26** | **6.35** | **58.21** | **37.8%** | **1,044.12** |
@@ -66,8 +66,8 @@ July sale vs June and August:
 | **2026-07 (sale)** | **12.90** | **6.77** | **66.81** | **34.9%** | **1,374.33** |
 | 2026-08 | 13.26 | 7.13 | 64.73 | 39.7% | 317.61 |
 
-- July is between June and August in orders per day and in AOV. In these months the business grows month by month, so July follows this growth. I see no extra jump in July. But the sale happens every July, so I can't compare with a July without a sale. If July would be weaker without the sale, the sale could still bring some orders.
-- Sale discounts: in July the sale gave away about 1,000 € (2025) and about 1,400 € (2026) as discounts on kept items. Other months have a few sale orders too (about 100-300 €). This is the most the July sale could cost us. If the sale brought some extra orders, the real cost is lower. I can't say how much lower, because there is no July without a sale.
+- July is between June and August in orders per day and in AOV. In these months the business grows month by month, so July follows this growth. I see no extra jump in July. But the sale happens every July, so I can't compare with a July without a sale.
+- In July the sale gave away about 1,000 € (2025) and 1,400 € (2026) in discounts. This is the most it could cost: if it brought extra orders, the real cost is lower.
 
 ## 3. Do discounts bring new customers?
 
@@ -91,7 +91,7 @@ By coupon:
 | EMAIL15 | 170 | 4 |
 
 - Sale orders have a bit more first orders than full price orders (62.8% vs 56.3%). This does not mean that the sale brings new customers: new customers per day do not jump in July. I think new customers come anyway, and during a sale they simply buy discounted products.
-- WELCOME10 is used almost only on first orders (1,444 of 1,457). But only 1,444 of all 6,306 first orders have it, so not every new customer uses it. The data does not say who gets it. AFF10 is also used almost only on first orders, but we can't tell if these customers would come without the partner. EMAIL15 is used almost only by customers who already bought before.
+- WELCOME10 is used almost only on first orders, but only 1,444 of all 6,306 first orders have it, so not every new customer uses it. The data does not say who gets it. AFF10 is also used almost only on first orders, but we can't tell if these customers would come without the partner. EMAIL15 is used almost only by customers who already bought before.
 
 ## 4. Do discounts bring customers who come back?
 
@@ -102,9 +102,6 @@ Customers grouped by the type of their first order:
 | full_price | 3,757 | 1,162 | 30.9% |
 | sale | 930 | 279 | 30.0% |
 | coupon | 1,619 | 417 | 25.8% |
-
-- Customers who started with a sale come back about as often as customers who paid full price.
-- Customers who started with a coupon come back less often.
 
 Is the difference real or chance? I compared each group with full_price (two-proportion z-test):
 
@@ -119,14 +116,12 @@ Is the difference real or chance? I compared each group with full_price (two-pro
 
 ## Recommendations
 
-1. **Next year, move the July sale to August.** The sale happens every July, so there is no July without a sale to compare with, and I can't say if it brings extra orders. With no sale in July, I can compare July with June (orders per day, new customers per day, gross profit) and check if this July/June ratio is lower than in the years with a July sale. June stays without a sale, so it is a fair base. Now the July sale gives away up to about 1,400 € a year in discounts (2026), and the test shows how much of this money brings extra orders. (parts 1, 2)
-2. **Test WELCOME10 on half of new sign-ups.** Customers who start with a coupon come back less often (25.76% vs 30.93%, not chance), but the data does not say if the coupon brings new customers or only costs margin. Randomly give the code to half of new sign-ups, record who got it, and after 6 months compare both halves: first orders, repeat orders and gross profit per customer. (parts 3, 4)
+1. **Next year, move the July sale to August.** Then I can compare July with June (orders per day, new customers per day, gross profit) and check if this July/June ratio is lower than in the years with a July sale. June stays without a sale, so it is a fair base. This shows how much of the ~1,400 € a year in July discounts brings extra orders. (parts 1, 2)
+2. **Test WELCOME10 on half of new sign-ups.** Coupon customers come back less often, but the data does not say if the coupon brings new customers or only costs margin. Randomly give the code to half of new sign-ups, record who got it, and after 6 months compare both halves: first orders, repeat orders and gross profit per customer. (parts 3, 4)
 
 ## Limitations
 
-- Only the July sale was checked for extra orders. In November and January the sale and the busy season happen at the same time, so they can't be separated.
 - Coupons are used all year, so there is no period without them to compare with. Extra orders from coupons can't be measured.
-- The sale happens every July, so there is no July without a sale to compare with. I can't say that the sale had no effect, only that I see no clear jump.
 - In coupon orders, a 15% line can be a sale or EMAIL15. These lines are counted as coupon. A few lines in coupon orders have a smaller discount than the coupon or no discount, and the data does not explain why.
 - What the coupons are for (welcome, email, partners) is guessed from their names. It is not written in the data.
 - Repeat rate shows only if a customer bought again, not how much they spent.

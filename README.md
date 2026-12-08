@@ -2,8 +2,8 @@
 
 A portfolio project where I check, clean and analyse data from an online store.
 **Goal:** find where the shop makes gross profit and where it loses it: products, discounts, customers and the checkout.
-I made it while learning data analysis. I use it to practise the main parts of a data analyst's work:
-checking data quality, writing SQL, and building a dashboard.
+
+**The store:** a small online shop in Vilnius selling to Lithuania, Latvia and Estonia. 260 products in 8 categories, delivery by courier, parcel locker or showroom pickup. Data period: 1 January 2024 - 30 September 2026.
 
 > **Note about the data:** the data is synthetic (made up). It was generated with the help of an AI tool
 > for learning purposes. It follows realistic business rules, and it contains data quality problems on purpose,
@@ -25,7 +25,7 @@ checking data quality, writing SQL, and building a dashboard.
 
 | What to do | What it can bring | Cost and risk | How I would check it |
 |---|---|---|---|
-| Find why mobile users leave between checkout and payment, fix it and test the fix on half of mobile sessions. Start with paid social. ([Q6](analysis/q06_funnel.md)) | About 9,500 € gross profit per year (rough estimate, more likely less) | Developer time, not known | Checkout-to-payment rate and gross profit per session, new vs old checkout |
+| Find why mobile users leave between checkout and payment, fix it and test the fix on half of mobile sessions. Start with paid social. ([Q6](analysis/q06_funnel.md)) | About 9,500 € gross profit per year (estimate, likely lower) | Developer time, not known | Checkout-to-payment rate and gross profit per session, new vs old checkout |
 | Send a win-back email to the 193 top customers who are late, without a discount. ([Q5](analysis/q05_best_customers.md)) | Up to about 3,500 € gross profit per year (estimate) | Almost nothing | After 12 months, compare with last year's late top customers (27% bought again) |
 | Move the July sale to August for one year. ([Q3](analysis/q03_discounts.md)) | The July sale gives away up to about 1,400 € per year in discounts | Some July orders may be lost | July vs June orders and new customers per day, compared with the years with a July sale |
 | Give the welcome coupon to a random half of new sign-ups. ([Q3](analysis/q03_discounts.md)) | Not known yet: the test shows if the coupon brings customers or only costs margin | Margin on coupon orders | After 6 months, repeat orders and gross profit per customer in both halves |
@@ -90,8 +90,6 @@ These questions are answered with SQL. Each answer is in the `analysis/` folder.
 
 6. Where do shoppers stop before buying? Is it different by device or traffic source? ([answer](analysis/q06_funnel.md))
 
-Each answer has the same parts: question → what I expected → short answer → one section for each part of the question → recommendations → limitations.
-
 ---
 
 ## How I work
@@ -120,26 +118,10 @@ The full list, with the decision for each problem, is in [docs/data_issues.md](d
 | Marketing spend | 2 days counted twice, 3 days missing | DQ-16, DQ-17 |
 | Time | the last month (September 2026) is not complete | DQ-21 |
 
-What the cross-table checks (notebook 02) showed:
-- All IDs match between tables.
-- 44 orders don't match the sum of lines + shipping: 17 by 1 cent (rounding), 24 look like manual compensations, 3 have a wrong quantity.
-- 106 purchase events are saved twice.
-- Dates are in a logical order, except deliveries recorded before the order (DQ-18). All returns are in completed orders.
-
 How the problems were handled:
 - **Fixed:** wrong values were corrected (e.g. cost, quantity, category names, city spelling).
 - **Removed:** rows that are not real (test account, duplicates, bot).
 - **Flagged or kept:** real data that needs care in analysis (e.g. zero-price lines, duplicate accounts linked with `main_customer_id`, missing marketing days).
-
----
-
-## The business
-
-A small online store based in Vilnius. It sells to customers in Lithuania, Latvia and Estonia.
-
-- 260 products in 8 categories: Fashion, Home & Kitchen, Beauty & Care, Sports & Outdoors, Electronics, Toys & Kids, Pets, Garden
-- Delivery: courier, parcel locker, or pickup at the Vilnius showroom
-- Data period: **1 January 2024 - 30 September 2026**
 
 ---
 
@@ -166,20 +148,7 @@ customers ──< orders ──< order_items >── products
 marketing_spend: joined by date and channel
 ```
 
-Good to know:
-- Columns ending in `_ts` are times in **UTC**. Columns ending in `_date` are **local dates** (Vilnius time).
-- `list_price` (products) is today's price. `unit_price` (order_items) is the price on the day of the sale.
-
 All columns are described in [docs/data_dictionary.md](docs/data_dictionary.md).
-
----
-
-## Tools
-
-- **Python (pandas)** in Jupyter notebooks - data profiling and cross-table checks
-- **PostgreSQL** (with DBeaver) - data cleaning and analysis
-- **Power BI** - dashboard
-- **Git and GitHub** - version control
 
 ---
 
@@ -210,7 +179,6 @@ ecommerce-analysis/
 ## Metric definitions
 
 These rules are used in all SQL views, answers and the dashboard, so the numbers match. Totals from order lines are 166 € higher than from orders because of manual compensations (DQ-20).
-More metrics will be added when a business question needs them.
 
 **Orders**
 - Number of orders with status `completed`.
