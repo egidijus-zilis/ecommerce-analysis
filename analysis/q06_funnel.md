@@ -28,7 +28,7 @@
 1. Where shoppers stop: only 11.57% of sessions add something to the cart. Of those, only 55.44% start checkout. In the end 4.62% of sessions buy.
 2. By device: mobile converts the worst (3.99%), desktop the best (6.14%). The biggest gap is between checkout and payment: 80.77% on mobile vs 92.35% on desktop.
 3. By traffic source: email converts the best (6.85%), paid_social the worst (2.61%). Paid_social is weak on desktop too, but on mobile it is much worse (2.05%).
-4. Value of the mobile checkout step: in the last 12 months mobile checkout → payment was 80.45%, desktop 92.57%. If mobile worked like desktop, gross profit could be about 9,500 € higher per year (estimate, likely lower, see 4c).
+4. Value of the mobile checkout step: in the last 12 months mobile checkout -> payment was 80.45%, desktop 92.57%. If mobile worked like desktop, gross profit could be about 9,500 € higher per year (estimate, likely lower, see 4c).
 
 Expected:
 - Most shoppers stop after view_item - **yes**, 88.43% don't add anything to the cart.

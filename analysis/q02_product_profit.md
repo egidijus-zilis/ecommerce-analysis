@@ -163,8 +163,8 @@ Active products by group:
 
 1. **Keep discounts on Electronics small.** Electronics has the biggest revenue, but only 19.7% margin. With such a margin, even a small discount takes a big part of the profit. (part 1)
 2. **Find out who pays for returns and how much one return costs.** Fashion has the most returns (26.04% of sales) and a high margin (57.5%), but we don't know its real margin. If the shop pays for returns, the margin is lower, and we may need to act. (part 1)
-3. **Test a small price increase on the top 5 "reprice" products.** If sales stay the same, do the same for other "reprice" products. (part 2)
-4. **Advertise the top 5 "promote" products more.** Advertise the winter products (parkas, coat) before winter. If sales grow, do the same for other "promote" products. (part 2)
+3. **Test a small price increase on the top 5 "reprice" products.** They sell often but earn little per unit, and their margin is below their category (for example, dog treats: 23.80% vs 34.89% for Pets). If sales stay the same, do the same for other "reprice" products. (part 2)
+4. **Advertise the top 5 "promote" products more.** Each sale earns a lot (75-145 € per unit), but people buy them rarely. Advertise the winter products (parkas, coat) before winter. If sales grow, do the same for other "promote" products. (part 2)
 5. **Check the 5 weakest "review" products before ordering new stock.** Together they earn only about 23 € per month. The data has no stock costs, so I can't say how much stopping them would save. Run this analysis again in a few months, because some "review" products can move to another group. (part 2)
 
 ## Limitations

@@ -17,7 +17,7 @@
 
 1. How much depends on them: 36.95% of profit and 40.37% of revenue. Even the most profitable customers have a lower margin (35.15%) than groups 2-9 (38.86-41.77%).
 2. What they have in common: they order more often (3.72 orders each) and spend more per order (107.53 €). 39.60% of their money goes to Electronics. More of them came from referral and email. Country is about the same as for other customers.
-3. Win-back: 193 top customers (30.59%) have not ordered for longer than usual. Last year, top customers in the same situation brought only 11.07 € gross profit each in the next 12 months, and active ones 29.45 €. So a win-back campaign could add about 3,500 € gross profit per year. could add about 3,500 € gross profit per year (estimate, part 3). 178 more have not ordered for over a year, so I count them as lost.
+3. Win-back: 193 top customers (30.59%) have not ordered for longer than usual. Last year, top customers in the same situation brought only 11.07 € gross profit each in the next 12 months, and active ones 29.45 €. So a win-back campaign could add about 3,500 € gross profit per year (estimate, part 3). 178 more have not ordered for over a year, so I count them as lost.
 
 Expected: The top 10% bring about 35% of net revenue - **no**, it is more, 40.37%.
 

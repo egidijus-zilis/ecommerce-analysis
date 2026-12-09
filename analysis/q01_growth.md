@@ -1,6 +1,6 @@
 # Q1. Is the business growing profitably?
 
-**Question:** Is the business growing profitably? How do net revenue, gross profit and order volume change month over month and year over year, and how much of the change comes from new customers, repeat customers and order value?
+**Question:** Is the business growing profitably? How do net revenue, gross profit and order volume change month over month and year over year? How much of the change comes from new customers, repeat customers and order value?
 
 **SQL:** `sql/q01_growth.sql`
 
@@ -10,7 +10,7 @@
 
 ## Answer
 
-**Is the business growing profitably? Yes.** The gross margin stays at 38-40%, and gross profit after marketing also grows (+19.8% in 2026).
+**Is the business growing profitably? Yes.** The gross margin stays at 38-40% every year, and gross profit after marketing also grows (+19.8% in 2026).
 
 1. Month over month: revenue, gross profit and orders are lowest in February and highest in November (2024 is different, because it was the launch year and grew almost every month). Margin is lower in November.
 2. Year over year: the shop grows every year, but slower: +133% in 2025, +20% in 2026.
